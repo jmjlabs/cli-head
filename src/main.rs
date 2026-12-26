@@ -6,10 +6,19 @@ use clap::Parser;
 use cli_head::{HeadMode, head_stream};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-head", version, about = "Output the first part of files or standard input")]
+#[command(
+    name = "cli-head",
+    version,
+    about = "Output the first part of files or standard input"
+)]
 struct Cli {
     /// Print the first NUM lines instead of the first 10
-    #[arg(short = 'n', long = "lines", default_value_t = 10, conflicts_with = "bytes")]
+    #[arg(
+        short = 'n',
+        long = "lines",
+        default_value_t = 10,
+        conflicts_with = "bytes"
+    )]
     lines: u64,
 
     /// Print the first NUM bytes of each file
@@ -53,7 +62,11 @@ fn main() -> ExitCode {
     let mut printed_any = false;
 
     for path in &inputs {
-        let display_name = if path == "-" { "standard input" } else { path.as_str() };
+        let display_name = if path == "-" {
+            "standard input"
+        } else {
+            path.as_str()
+        };
         let res = if path == "-" {
             if show_headers {
                 let prefix = if printed_any { "\n" } else { "" };
@@ -83,5 +96,9 @@ fn main() -> ExitCode {
     }
 
     let _ = writer.flush();
-    if had_error { ExitCode::FAILURE } else { ExitCode::SUCCESS }
+    if had_error {
+        ExitCode::FAILURE
+    } else {
+        ExitCode::SUCCESS
+    }
 }
