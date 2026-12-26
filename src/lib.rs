@@ -1,5 +1,8 @@
 use std::io::{self, BufRead, Read, Write};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HeadMode {
     Lines(u64),
